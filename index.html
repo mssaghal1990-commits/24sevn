@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0c831f">
+  <title>24SEVN — Express Delivery | Delhi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <script>tailwind.config={theme:{extend:{fontFamily:{sans:['Plus Jakarta Sans','Inter','system-ui','sans-serif']},colors:{brand:'#0c831f',gold:'#f8cb46',page:'#f4f6fb'}}}};</script>
+  <style>body{font-family:'Plus Jakarta Sans',sans-serif}.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}.card{transition:transform .15s,box-shadow .15s}.card:hover{transform:translateY(-2px);box-shadow:0 8px 20px #00000012}</style>
+</head>
+<body class="min-h-screen bg-page text-neutral-900">
+  <div id="age-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+    <section class="w-full max-w-md rounded-3xl bg-white p-7 text-center shadow-2xl">
+      <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-gold text-xl font-extrabold">18+</div>
+      <h1 class="text-2xl font-extrabold">24<span class="text-brand">SEVN</span></h1>
+      <p class="mb-4 mt-1 text-[11px] font-bold uppercase tracking-widest text-neutral-500">Age verification</p>
+      <p class="mb-5 text-sm leading-relaxed">Some listed items are restricted to adults aged <strong>18 years or older</strong>. Valid age ID may be required at delivery.</p>
+      <div class="flex flex-col gap-2 sm:flex-row"><button id="enter" class="w-full rounded-xl bg-brand px-5 py-3.5 text-sm font-extrabold text-white">Yes, I am 18+ — Enter store</button><button id="exit" class="rounded-xl bg-neutral-100 px-5 py-3.5 text-sm font-bold">Exit</button></div>
+      <p id="denied" class="mt-4 hidden rounded-xl bg-rose-50 p-3 text-xs font-semibold text-rose-700">Access is restricted to adults aged 18 and above.</p>
+    </section>
+  </div>
+  <header class="sticky top-0 z-30 border-b bg-white shadow-sm">
+    <div class="mx-auto max-w-6xl space-y-3 px-4 py-3">
+      <div class="flex items-center justify-between gap-3">
+        <a href="#home" class="min-w-0"><p class="text-xs font-bold">24SEVN in <span class="rounded bg-gold px-2 py-1">⏱ 24/7</span></p><p class="text-xl font-extrabold sm:text-2xl">10 minutes</p><p class="truncate text-xs text-neutral-500"><strong class="text-neutral-900">HOME</strong> · Delhi Express Zone</p></a>
+        <div class="flex items-center gap-2"><nav class="hidden gap-1 rounded-xl bg-page p-1 md:flex"><a class="rounded-lg bg-white px-3 py-2 text-xs font-bold text-brand" href="#home">Home</a><a class="rounded-lg px-3 py-2 text-xs font-bold text-neutral-500" href="#catalog">Shop</a><a class="rounded-lg px-3 py-2 text-xs font-bold text-neutral-500" href="#help">Help</a></nav><button id="cart-button" class="rounded-xl bg-brand px-3 py-2 text-xs font-extrabold text-white">Cart <span id="cart-count" class="mx-1 rounded bg-white/20 px-1.5">0</span><span id="cart-total">₹0</span></button></div>
+      </div>
+      <label class="relative block"><span class="absolute left-3 top-2.5 text-neutral-400">⌕</span><input id="search" class="w-full rounded-xl border bg-white py-2.5 pl-9 pr-3 text-sm outline-none focus:border-brand" placeholder="Search snacks, drinks, ice..."></label>
+      <nav id="categories" class="no-scrollbar flex gap-5 overflow-x-auto border-t pt-2"></nav>
+    </div>
+  </header>
+  <main id="home" class="mx-auto max-w-6xl space-y-5 px-4 py-5 pb-24">
+    <section class="rounded-3xl bg-gradient-to-br from-blue-600 to-blue-900 p-5 text-center text-white shadow-md sm:p-7"><span class="rounded-full bg-gold px-3 py-1 text-[10px] font-extrabold uppercase tracking-widest text-neutral-900">Live now · Delhi 24/7</span><h2 class="mt-3 text-2xl font-extrabold sm:text-3xl">Winter Sale &amp; Night Deals</h2><p class="mt-1 text-sm text-white/80">Everyday essentials delivered to your doorstep.</p><div class="mt-5 grid grid-cols-2 gap-2 text-left sm:grid-cols-4"><div class="rounded-2xl border border-white/20 bg-white/10 p-3"><b class="text-sm">Snacks</b><p class="text-xs text-white/75">Chips, noodles &amp; bites</p></div><div class="rounded-2xl border border-white/20 bg-white/10 p-3"><b class="text-sm">Cold Drinks</b><p class="text-xs text-white/75">Chilled drinks &amp; ice</p></div><div class="rounded-2xl border border-white/20 bg-white/10 p-3"><b class="text-sm">NIGHT20</b><p class="text-xs text-white/75">₹20 off eligible orders ₹299+</p></div><div class="rounded-2xl border border-white/20 bg-white/10 p-3"><b class="text-sm">Essentials</b><p class="text-xs text-white/75">Quick 24/7 delivery</p></div></div></section>
+    <div class="rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-bold">Get <span class="text-blue-800">₹20 OFF</span> on eligible orders above ₹299 <span class="text-xs font-medium text-neutral-500">(NIGHT20 · non-18+ items)</span></div>
+    <section id="catalog"><div class="mb-3 flex items-center justify-between"><h2 id="heading" class="text-xl font-extrabold">Bestsellers &amp; Essentials</h2><span id="count" class="rounded-full border bg-white px-3 py-1 text-xs font-bold text-neutral-500"></span></div><div id="grid" class="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4"></div><p id="empty" class="hidden rounded-2xl border bg-white p-10 text-center text-sm font-bold">No matching items found.</p></section>
+    <section id="help" class="rounded-2xl border bg-white p-5"><h2 class="text-lg font-extrabold">24SEVN — Powered by AVENZO</h2><p class="mt-1 text-sm text-neutral-600">Delhi · 24/7 Express Delivery. Fixed delivery charges apply to every order. Age verification may be required for restricted items.</p></section>
+  </main>
+  <div id="toast" class="fixed bottom-20 left-1/2 z-40 hidden -translate-x-1/2 rounded-xl bg-neutral-900 px-4 py-3 text-sm font-bold text-white shadow-xl"></div>
+  <footer class="border-t bg-white px-4 py-5 text-center text-xs text-neutral-500">24SEVN · Delhi 24/7 Express Delivery</footer>
+  <script>
+    const products=[
+      {id:'sn1',cat:'Snacks',name:'Classic Salted Potato Chips',pack:'90g',price:50,emoji:'🥔'},
+      {id:'sn2',cat:'Snacks',name:'Spicy Masala Crunch Chips',pack:'90g',price:50,emoji:'🌶️'},
+      {id:'sn3',cat:'Snacks',name:'Instant Masala Noodles',pack:'140g',price:28,emoji:'🍜'},
+      {id:'sn4',cat:'Snacks',name:'Roasted Masala Peanuts',pack:'150g',price:55,emoji:'🥜'},
+      {id:'sn5',cat:'Snacks',name:'Milk Chocolate Bar',pack:'60g',price:85,emoji:'🍫'},
+      {id:'dr1',cat:'Drinks',name:'Chilled Cola Soft Drink',pack:'750 ml',price:45,emoji:'🥤'},
+      {id:'dr2',cat:'Drinks',name:'Lemon-Lime Soda Drink',pack:'750 ml',price:45,emoji:'🍋'},
+      {id:'dr3',cat:'Drinks',name:'Energy Drink Can',pack:'250 ml',price:125,emoji:'⚡'},
+      {id:'dr4',cat:'Drinks',name:'Packaged Mineral Water',pack:'1 L',price:20,emoji:'💧'},
+      {id:'pa1',cat:'Paan',name:'Meetha Sweet Paan',pack:'1 piece',price:35,emoji:'🌿'},
+      {id:'es1',cat:'Essentials',name:'Crystal Ice Cubes Bag',pack:'1 kg',price:60,emoji:'🧊'},
+      {id:'es2',cat:'Essentials',name:'Disposable Paper Cups',pack:'20 pcs',price:50,emoji:'🥛'},
+      {id:'es3',cat:'Essentials',name:'ORS Hydration Pack',pack:'21g',price:22,emoji:'🩹'},
+      {id:'ad1',cat:'18+',name:'Adult Essential — Pack of 10',pack:'18+ item',price:170,emoji:'18+'},
+      {id:'ad2',cat:'18+',name:'Adult Essential — Pack of 20',pack:'18+ item',price:340,emoji:'18+'}
+    ];
+    const cart={};let category='All';
+    const money=n=>'₹'+Number(n).toLocaleString('en-IN');
+    function toast(text){const el=document.querySelector('#toast');el.textContent=text;el.classList.remove('hidden');setTimeout(()=>el.classList.add('hidden'),2200)}
+    function renderCategories(){const cats=['All','Snacks','Drinks','Paan','18+','Essentials'];document.querySelector('#categories').innerHTML=cats.map(c=>`<button data-cat="${c}" class="shrink-0 border-b-2 py-2 text-xs font-bold ${category===c?'border-brand text-brand':'border-transparent text-neutral-500'}">${c}</button>`).join('');document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{category=b.dataset.cat;renderCategories();renderProducts()})}
+    function renderProducts(){const q=document.querySelector('#search').value.trim().toLowerCase();const list=products.filter(p=>(category==='All'||p.cat===category)&&(!q||(p.name+' '+p.pack).toLowerCase().includes(q)));document.querySelector('#heading').textContent=category==='All'?'Bestsellers & Essentials':category;document.querySelector('#count').textContent=`${list.length} items`;document.querySelector('#empty').classList.toggle('hidden',list.length>0);document.querySelector('#grid').innerHTML=list.map(p=>`<article class="card rounded-2xl border bg-white p-3"><div class="flex aspect-square items-center justify-center rounded-xl bg-page text-5xl">${p.cat==='18+'?'<span class="rounded-lg bg-neutral-900 px-3 py-2 text-base font-extrabold text-yellow-300">18+</span>':p.emoji}</div><p class="mt-2 text-[9px] font-extrabold text-brand">⏱ 10 MINS</p><h3 class="mt-1 min-h-10 text-xs font-bold leading-snug">${p.name}</h3><p class="mt-1 text-[11px] text-neutral-500">${p.pack}</p><div class="mt-2 flex items-center justify-between"><b class="text-sm">${money(p.price)}</b><div class="flex items-center gap-2">${cart[p.id]?`<button data-minus="${p.id}" class="rounded-lg bg-brand px-2 py-1 text-xs font-bold text-white">−</button><b class="text-xs">${cart[p.id]}</b>`:''}<button data-plus="${p.id}" class="rounded-lg border border-brand px-3 py-1 text-xs font-extrabold text-brand">${cart[p.id]?'＋':'ADD'}</button></div></div></article>`).join('');document.querySelectorAll('[data-plus]').forEach(b=>b.onclick=()=>{cart[b.dataset.plus]=(cart[b.dataset.plus]||0)+1;renderProducts();renderCart()});document.querySelectorAll('[data-minus]').forEach(b=>b.onclick=()=>{cart[b.dataset.minus]--;if(!cart[b.dataset.minus])delete cart[b.dataset.minus];renderProducts();renderCart()})}
+    function renderCart(){const qty=Object.values(cart).reduce((a,b)=>a+b,0),total=products.reduce((s,p)=>s+p.price*(cart[p.id]||0),0);document.querySelector('#cart-count').textContent=qty;document.querySelector('#cart-total').textContent=money(total)}
+    document.querySelector('#search').addEventListener('input',renderProducts);document.querySelector('#cart-button').onclick=()=>{const rows=products.filter(p=>cart[p.id]).map(p=>`${p.name} × ${cart[p.id]} — ${money(p.price*cart[p.id])}`);toast(rows.length?`Cart: ${rows.join(' · ')}`:'Your cart is empty')};
+    document.querySelector('#enter').onclick=()=>{try{sessionStorage.setItem('24sevn-age-ok','true')}catch{};document.querySelector('#age-gate').remove()};document.querySelector('#exit').onclick=()=>document.querySelector('#denied').classList.remove('hidden');try{if(sessionStorage.getItem('24sevn-age-ok')==='true')document.querySelector('#age-gate').remove()}catch{}
+    renderCategories();renderProducts();renderCart();
+  </script>
+</body>
+</html>
